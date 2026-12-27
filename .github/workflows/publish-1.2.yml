@@ -1,0 +1,34 @@
+name: Publish verified v1.2 download
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.2.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'PrimetimesMods/PT-Roller-Controls' && startsWith(github.event.head_commit.message, 'Publish verified controls v1.2')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the committed package and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file=PT_Roller_Controls_1.2.zip
+          gh api "repos/$GH_REPO/contents/downloads/$file?ref=$GITHUB_SHA" --jq .content | base64 --decode > "$file"
+          echo "ad79fedf387086b5150ca03cb146863adbe274e7e82a87c21f92bdf73b95bfbb  $file" | sha256sum --check
+          cat > notes.md <<'NOTES'
+          **Download `PT_Roller_Controls_1.2.zip` under Assets.** Keep this ZIP intact in the `mods` folder beside `dirttown.exe`. Remove older controls packages first. The Source code archives are for the repository.
+
+          Windows x64 test build for Dirt Town `8bc760ee0dcf` with [Mod Loader 4.1.7](https://github.com/veilednet/DirtTownModLoader/releases/tag/v4.1.7) and Extended Luau enabled. Install the vehicles separately through Steam Workshop.
+
+          One install covers the CB10, CB24B, CS11 GC and CS19. Install on the host for powered compaction and locally for the HUD. Guest-driven compaction still needs live multiplayer testing.
+
+          [Installation and controls](https://github.com/PrimetimesMods/PT-Roller-Controls#readme)
+
+          SHA-256 `ad79fedf387086b5150ca03cb146863adbe274e7e82a87c21f92bdf73b95bfbb`
+          NOTES
+          gh release create v1.2 "$file" --target "$GITHUB_SHA" --title "PT Roller Controls v1.2" --notes-file notes.md --latest
