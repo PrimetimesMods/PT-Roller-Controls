@@ -1,5 +1,7 @@
 # PT Roller Controls
 
+[Inspect plugin source](src/) · [Rebuild and verify the DLL](BUILD.md) · [Release v1.2](https://github.com/PrimetimesMods/PT-Roller-Controls/releases/tag/v1.2)
+
 **Dirt Town** · PrimetimesMods · Windows x64 · Test build 1.2
 
 [**Download PT Roller Controls 1.2 (.zip)**](https://github.com/PrimetimesMods/PT-Roller-Controls/raw/refs/heads/main/downloads/PT_Roller_Controls_1.2.zip) &nbsp; · &nbsp; [Get Mod Loader 4.1.7](https://github.com/veilednet/DirtTownModLoader/releases/tag/v4.1.7) &nbsp; · &nbsp; [Report a problem](https://github.com/PrimetimesMods/PT-Roller-Controls/issues)

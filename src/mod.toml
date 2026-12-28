@@ -1,0 +1,11 @@
+name = "PT Roller Controls"
+version = "1.2"
+author = "PrimetimesMods"
+description = "Optional stock contact adapter and live soil HUD for CAT rollers."
+loader = "4.1.7"
+game = [
+    "8bc760ee0dcf",
+]
+events = [
+    "tick",
+]
